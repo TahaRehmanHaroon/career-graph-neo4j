@@ -44,7 +44,14 @@ def get_engine():
     return CareerGraphEngine()
 
 
-engine = get_engine()
+try:
+    engine = get_engine()
+    # Cheap query to confirm the database is reachable and has data
+    engine.get_all_roles()
+except Exception as exc:
+    get_engine.clear()
+    st.error(f"Could not connect to the Neo4j database.\n\n{exc}")
+    st.stop()
 
 PAGES = ["Roles & Roadmap", "Skill-Gap Graph", "Market Explorer", "Help"]
 if "active_page" not in st.session_state:

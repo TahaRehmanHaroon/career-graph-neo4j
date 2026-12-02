@@ -1,16 +1,9 @@
-import os
-from dotenv import load_dotenv
-from neo4j import GraphDatabase
-
-load_dotenv()
+from db_config import make_driver
 
 
 class CareerGraphEngine:
     def __init__(self):
-        uri = os.getenv("NEO4J_URI")
-        user = os.getenv("NEO4J_USER")
-        password = os.getenv("NEO4J_PASSWORD")
-        self.driver = GraphDatabase.driver(uri, auth=(user, password))
+        self.driver = make_driver()
 
     def close(self):
         self.driver.close()

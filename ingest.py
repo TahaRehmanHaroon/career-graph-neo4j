@@ -1,20 +1,12 @@
 import json
-import os
-from dotenv import load_dotenv
-from neo4j import GraphDatabase
-
-load_dotenv()
-
-uri = os.getenv("NEO4J_URI")
-user = os.getenv("NEO4J_USER")
-password = os.getenv("NEO4J_PASSWORD")
+from db_config import make_driver
 
 
 def ingest_data(data_path="data/career_dataset.json"):
     with open(data_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    driver = GraphDatabase.driver(uri, auth=(user, password))
+    driver = make_driver()
 
     with driver.session() as session:
         # 1. Batch Load Roles (with roadmap.sh URL)

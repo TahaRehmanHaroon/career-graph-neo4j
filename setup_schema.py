@@ -1,12 +1,4 @@
-import os
-from dotenv import load_dotenv
-from neo4j import GraphDatabase
-
-load_dotenv()
-
-uri = os.getenv("NEO4J_URI")
-user = os.getenv("NEO4J_USER")
-password = os.getenv("NEO4J_PASSWORD")
+from db_config import make_driver
 
 SCHEMA_QUERIES = [
     # 1. Clear old recipe test data so our workspace is clean
@@ -26,7 +18,7 @@ SCHEMA_QUERIES = [
 ]
 
 def setup_schema():
-    driver = GraphDatabase.driver(uri, auth=(user, password))
+    driver = make_driver()
     with driver.session() as session:
         for query in SCHEMA_QUERIES:
             session.run(query)
